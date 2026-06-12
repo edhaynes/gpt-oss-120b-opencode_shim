@@ -1,0 +1,43 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Minimal known-good config — passes validate.py (this repo).
+  //
+  // Defaults follow CLAUDE.md §1: project runs locally with zero setup.
+  // Local Ollama on the default port; cloud providers are opt-in.
+
+  "logLevel": "INFO",
+
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://localhost:11434/v1",
+        // Ollama accepts any non-empty string; not a real credential.
+        "apiKey": "ollama" // pragma: allowlist secret
+      },
+      "models": {
+        "qwen2.5-coder:14b": { "name": "Qwen2.5 Coder 14B" }
+      }
+    }
+  },
+
+  "model": "ollama/qwen2.5-coder:14b",
+
+  "permission": {
+    "read": "allow",
+    "edit": "ask",
+    "bash": {
+      "*": "ask",
+      "rm -rf *": "deny"
+    }
+  },
+
+  "tools": {
+    "webfetch": false
+  },
+
+  "share": "manual",
+  "autoupdate": "notify"
+}

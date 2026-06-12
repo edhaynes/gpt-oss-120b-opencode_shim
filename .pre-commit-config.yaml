@@ -1,0 +1,21 @@
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.0
+    hooks: [{ id: gitleaks }]
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+  - repo: local
+    hooks:
+      - id: opencode-validate
+        name: Validate opencode.json(c)
+        entry: hooks/validate_opencode_config.sh
+        language: system
+        files: '(^|/)opencode\.jsonc?$'
+        pass_filenames: false

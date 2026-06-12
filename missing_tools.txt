@@ -1,0 +1,23 @@
+repo_browser.print_tree (implemented)
+apply_patch (implemented)
+repo_browser.glob (implemented) - hallucinated by gpt-oss in an OpenCode session (2026-06-02); glob-pattern file matching; sibling to repo_browser.find/search/print_tree
+repo_browser.ls (implemented) - failed tool call (gpt-oss tool_use_failed) reported 2026-06-07; single-directory listing (optional depth), dotted sibling of plain `ls`. No OpenAI spec (Linda due-diligence 2026-06-07, arXiv:2604.00362); contract inferred from print_tree {path, depth} + mirror-the-siblings.
+
+# repo_browser.* family batch (implemented 2026-06-07) — gpt-oss hallucinations reported by Eddie; no OpenAI spec exists (arXiv:2604.00362 is the only public characterization and documents only print_tree/search/open_file, with list_dir/list_directory/read_file/find as schema-sharing aliases). All contracts INFERRED.
+# Read-only (functional):
+repo_browser.list (implemented) - alias of repo_browser.ls (Eddie naming Q; neither ls nor list is the trained name, both registered as belt-and-suspenders)
+repo_browser.list_dir (implemented) - alias of repo_browser.ls (documented schema-sharing alias per arXiv:2604.00362)
+repo_browser.list_directory (implemented) - alias of repo_browser.ls (documented schema-sharing alias)
+repo_browser.walk (implemented) - recursive listing (default depth 4); deep cousin of repo_browser.ls / print_tree
+repo_browser.read_file (implemented) - alias of repo_browser.open_file (documented schema-sharing alias); line-numbered file view
+repo_browser.pwd (implemented) - prints process.cwd(); read-only
+repo_browser.grep (implemented) - alias of repo_browser.search (ripgrep content search)
+repo_browser.locate_symbol (implemented) - HEURISTIC symbol-definition finder (ripgrep, not a language server)
+repo_browser.inspect_class (implemented) - HEURISTIC class declaration + body window (ripgrep + fixed window)
+repo_browser.view_method (implemented) - HEURISTIC method/function definition + body window (ripgrep + fixed window)
+# Mutating/stateful (GUARD — no mutation, per Eddie's decision 2026-06-07; honors hard rules #3/#4): registered so the call validates and the stream doesn't crash, but they perform NO disk change and redirect to the built-in write/edit tools.
+repo_browser.write_file (implemented, GUARD) - no write; redirects to built-in `write`
+repo_browser.create_file (implemented, GUARD) - no create; redirects to built-in `write`
+repo_browser.delete_file (implemented, GUARD) - no delete (hard rule #4); nothing removed
+repo_browser.modify_line (implemented, GUARD) - no edit; redirects to built-in `edit`
+repo_browser.change_dir (implemented, GUARD) - stateless; validates target, returns cwd, no state change
